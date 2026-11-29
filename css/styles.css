@@ -260,18 +260,18 @@ input, select, textarea {
   align-items: center;
   justify-content: space-between;
   min-height: 68px;
-  padding: 0.5rem 1rem;
-  gap: 0.75rem;
+  padding: 0.45rem clamp(0.75rem, 2vw, 1.5rem);
+  gap: 0.5rem;
 }
 
 .brand-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   color: var(--text-primary);
   text-decoration: none;
-  flex-shrink: 1;
-  min-width: 0;
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
 }
 
 .brand-icon-wrapper {
@@ -290,15 +290,19 @@ input, select, textarea {
 }
 
 .brand-text-wrap {
-  min-width: 0;
-  overflow: hidden;
+  min-width: max-content !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .brand-title {
-  font-size: clamp(1rem, 3.8vw, 1.25rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
   font-weight: 800;
   color: var(--dark-navy);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
   display: block;
   line-height: 1.15;
   white-space: nowrap;
@@ -306,36 +310,38 @@ input, select, textarea {
 
 .brand-text-sub {
   display: block;
-  font-size: clamp(0.58rem, 1.8vw, 0.72rem);
+  font-size: clamp(0.62rem, 1.2vw, 0.74rem);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--secondary);
   font-weight: 700;
   white-space: nowrap;
+  line-height: 1.2;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.5rem, 0.9vw, 0.85rem);
+  font-size: 0.86rem;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   flex-shrink: 0;
 }
 
 .header-desktop-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .header-book-btn {
-  font-size: 0.84rem;
-  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.85rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -2825,44 +2831,13 @@ input, select, textarea {
 /* Large Desktop / 1440px+ */
 @media (min-width: 1440px) {
   .container {
-    max-width: 1400px;
+    max-width: 1340px;
   }
 }
 
-/* Medium Laptops & Small Desktops (1024px to 1240px) */
-@media (min-width: 1024px) and (max-width: 1240px) {
-  .header-inner {
-    padding: 0.45rem 0.75rem;
-    gap: 0.5rem;
-  }
-  .brand-logo {
-    gap: 0.5rem;
-  }
-  .brand-title {
-    font-size: 1.05rem;
-  }
-  .brand-text-sub {
-    font-size: 0.62rem;
-  }
-  .main-nav {
-    gap: 0.65rem;
-    font-size: 0.82rem;
-  }
-  .header-desktop-actions button:first-child,
-  .header-desktop-actions button:nth-child(2) {
-    display: none !important;
-  }
-  .header-actions {
-    gap: 0.35rem;
-  }
-  .header-book-btn {
-    padding: 0.45rem 0.75rem;
-    font-size: 0.8rem;
-  }
-}
-
-/* Tablet & Mobile Breakpoint (Below 1024px) */
-@media (max-width: 1023px) {
+/* Tablet & Laptop Breakpoint (Below 1180px)
+   Ensures "Darwin City Hospital" brand identity is always 100% unclipped, grand, and legible */
+@media (max-width: 1180px) {
   .main-nav {
     display: none !important;
   }
@@ -3061,17 +3036,52 @@ input, select, textarea {
   }
 }
 
-/* Ultra-Compact Phones: 320px - 380px */
-@media (max-width: 380px) {
+/* Mobile Phones: Below 480px */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0.4rem 0.65rem !important;
+    gap: 0.4rem !important;
+  }
+  .brand-logo {
+    gap: 0.45rem !important;
+  }
+  .brand-icon-wrapper {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1.2rem !important;
+  }
+  .brand-title {
+    font-size: clamp(0.95rem, 4.2vw, 1.12rem) !important;
+    white-space: nowrap !important;
+  }
+  .brand-text-sub {
+    font-size: 0.58rem !important;
+  }
+  .book-btn-text {
+    display: none !important;
+  }
+  .header-book-btn {
+    padding: 0.38rem 0.6rem !important;
+    font-size: 0.78rem !important;
+  }
+  .header-book-btn::after {
+    content: 'Book';
+    margin-left: 0.2rem;
+  }
+  .mobile-menu-btn {
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 0.35rem 0.5rem !important;
+  }
+}
+
+/* Ultra-Compact Phones: 320px - 360px */
+@media (max-width: 360px) {
   .brand-text-sub {
     display: none !important;
   }
   .brand-title {
-    font-size: 1.05rem !important;
-  }
-  .header-book-btn {
-    padding: 0.45rem 0.6rem !important;
-    font-size: 0.76rem !important;
+    font-size: 0.95rem !important;
   }
   .hero-title {
     font-size: 1.85rem !important;

@@ -156,6 +156,14 @@ async function main() {
         const hamburgerVisible = window.getComputedStyle(document.getElementById('mobileMenuBtn')).display !== 'none';
         const bookBtnVisible = window.getComputedStyle(document.getElementById('headerBookBtn')).display !== 'none';
 
+        // Verify "Darwin City Hospital" logo is 100% unclipped and fully visible
+        const brandTitle = document.getElementById('navHospitalTitle');
+        const brandWrap = document.querySelector('.brand-text-wrap');
+        const brandLogo = document.querySelector('.brand-logo');
+        const titleRect = brandTitle.getBoundingClientRect();
+        const logoRect = brandLogo.getBoundingClientRect();
+        const titleVisible = titleRect.width > 0 && titleRect.right <= winWidth && brandWrap.scrollWidth <= brandWrap.clientWidth + 2;
+
         return {
           docWidth,
           winWidth,
@@ -163,7 +171,11 @@ async function main() {
           overflowingElements: overflowingElements.slice(0, 5),
           navVisible,
           hamburgerVisible,
-          bookBtnVisible
+          bookBtnVisible,
+          titleVisible,
+          titleText: brandTitle.textContent,
+          titleWidth: Math.round(titleRect.width),
+          logoWidth: Math.round(logoRect.width)
         };
       })()
     `);
@@ -176,7 +188,14 @@ async function main() {
       console.log(` ✅ PASS: Zero horizontal overflow (docWidth=${metrics.docWidth}px <= winWidth=${metrics.winWidth}px)`);
     }
 
-    if (width < 1024) {
+    if (metrics.titleVisible) {
+      console.log(` ✅ PASS: Brand title "${metrics.titleText}" is 100% clearly visible & unclipped (Width: ${metrics.titleWidth}px)`);
+    } else {
+      console.error(` ❌ FAIL: Brand title "${metrics.titleText}" is clipped or hidden at ${width}px!`);
+      auditFailed = true;
+    }
+
+    if (width < 1180) {
       if (metrics.hamburgerVisible && !metrics.navVisible) {
         console.log(` ✅ PASS: Navigation converts to accessible hamburger menu (Desktop nav cleanly hidden)`);
       } else {
